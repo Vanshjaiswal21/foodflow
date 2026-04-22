@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FoodFlow — Premium Food Ordering & Management System. Browse menu, order food, and track deliveries.">
+  <title>FoodFlow — Premium Food Ordering</title>
+  <link rel="icon" href="/images/logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+  <!-- ═══════════ AUTH SCREEN ═══════════ -->
+  <div id="authScreen" class="auth-screen">
+    <div class="auth-bg-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+    </div>
+
+    <div class="auth-container">
+      <div class="auth-hero">
+        <div class="auth-hero-content">
+          <div class="auth-logo-row">
+            <span class="auth-logo-emoji">🍔</span>
+            <h1>FoodFlow</h1>
+          </div>
+          <p class="auth-tagline">Delicious food, delivered to your doorstep in minutes.</p>
+          <div class="auth-features">
+            <div class="auth-feature"><span>🔥</span> Fresh & hot meals</div>
+            <div class="auth-feature"><span>⚡</span> Fast delivery</div>
+            <div class="auth-feature"><span>💎</span> Premium quality</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-card">
+        <!-- Login Form -->
+        <div id="loginView" class="auth-view active">
+          <div class="auth-card-header">
+            <h2>Welcome back</h2>
+            <p>Sign in to your FoodFlow account</p>
+          </div>
+          <form id="loginForm" onsubmit="handleLogin(event)">
+            <div class="auth-field">
+              <label for="loginEmail">Email</label>
+              <div class="auth-input-wrap">
+                <span class="auth-input-icon">📧</span>
+                <input type="email" id="loginEmail" placeholder="your@email.com" required autocomplete="email">
+              </div>
+            </div>
+            <div class="auth-field">
+              <label for="loginPassword">Password</label>
+              <div class="auth-input-wrap">
+                <span class="auth-input-icon">🔒</span>
+                <input type="password" id="loginPassword" placeholder="Enter your password" required autocomplete="current-password">
+                <button type="button" class="auth-toggle-pw" onclick="togglePassword('loginPassword', this)">👁️</button>
+              </div>
+            </div>
+            <button type="submit" class="auth-submit-btn" id="loginBtn">
+              <span>Sign In</span>
+              <span class="auth-btn-arrow">→</span>
+            </button>
+          </form>
+          <div class="auth-switch">
+            Don't have an account? <a href="#" onclick="switchAuthView('signup')">Create one</a>
+          </div>
+        </div>
+
+        <!-- Signup Form -->
+        <div id="signupView" class="auth-view">
+          <div class="auth-card-header">
+            <h2>Create account</h2>
+            <p>Join FoodFlow and start ordering</p>
+          </div>
+          <form id="signupForm" onsubmit="handleSignup(event)">
+            <div class="auth-field">
+              <label for="signupName">Full Name</label>
+              <div class="auth-input-wrap">
+                <span class="auth-input-icon">👤</span>
+                <input type="text" id="signupName" placeholder="Rahul Sharma" required minlength="2">
+              </div>
+            </div>
+            <div class="auth-field">
+              <label for="signupEmail">Email</label>
+              <div class="auth-input-wrap">
+                <span class="auth-input-icon">📧</span>
+                <input type="email" id="signupEmail" placeholder="your@email.com" required autocomplete="email">
+              </div>
+            </div>
+            <div class="auth-row">
+              <div class="auth-field">
+                <label for="signupPhone">Phone</label>
+                <div class="auth-input-wrap">
+                  <span class="auth-input-icon">📱</span>
+                  <input type="text" id="signupPhone" placeholder="9876543210">
+                </div>
+              </div>
+              <div class="auth-field">
+                <label for="signupPassword">Password</label>
+                <div class="auth-input-wrap">
+                  <span class="auth-input-icon">🔒</span>
+                  <input type="password" id="signupPassword" placeholder="Min 6 characters" required minlength="6" autocomplete="new-password">
+                </div>
+              </div>
+            </div>
+            <div class="auth-field">
+              <label for="signupAddress">Delivery Address</label>
+              <div class="auth-input-wrap">
+                <span class="auth-input-icon">📍</span>
+                <input type="text" id="signupAddress" placeholder="123 MG Road, Mumbai">
+              </div>
+            </div>
+            <button type="submit" class="auth-submit-btn" id="signupBtn">
+              <span>Create Account</span>
+              <span class="auth-btn-arrow">→</span>
+            </button>
+          </form>
+          <div class="auth-switch">
+            Already have an account? <a href="#" onclick="switchAuthView('login')">Sign in</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ MAIN APP ═══════════ -->
+  <div id="appScreen" class="app-screen hidden">
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+      <div class="nav-left">
+        <span class="nav-logo-emoji">🍔</span>
+        <span class="nav-brand">FoodFlow</span>
+      </div>
+      <div class="nav-links">
+        <a href="#" class="nav-link active" data-page="menu" onclick="switchPage('menu', this)">
+          <span class="nav-link-icon">🍽️</span> Menu
+        </a>
+        <a href="#" class="nav-link" data-page="cart" onclick="switchPage('cart', this)">
+          <span class="nav-link-icon">🛒</span> Cart
+          <span class="cart-badge" id="cartBadge">0</span>
+        </a>
+        <a href="#" class="nav-link" data-page="orders" onclick="switchPage('orders', this)">
+          <span class="nav-link-icon">📦</span> My Orders
+        </a>
+        <a href="#" class="nav-link" data-page="dashboard" onclick="switchPage('dashboard', this)">
+          <span class="nav-link-icon">📊</span> Dashboard
+        </a>
+      </div>
+      <div class="nav-right">
+        <div class="nav-user" id="navUser" onclick="toggleUserMenu()">
+          <div class="nav-avatar" id="navAvatar">R</div>
+          <span class="nav-user-name" id="navUserName">User</span>
+          <span class="nav-chevron">▾</span>
+        </div>
+        <div class="user-dropdown" id="userDropdown">
+          <div class="dropdown-header">
+            <div class="dropdown-avatar" id="dropdownAvatar">R</div>
+            <div>
+              <div class="dropdown-name" id="dropdownName">User</div>
+              <div class="dropdown-email" id="dropdownEmail">user@email.com</div>
+            </div>
+          </div>
+          <div class="dropdown-divider"></div>
+          <a class="dropdown-item" onclick="logout()">🚪 Sign Out</a>
+        </div>
+      </div>
+      <!-- Mobile toggle -->
+      <button class="nav-mobile-toggle" id="mobileToggle" onclick="toggleMobileNav()">☰</button>
+    </nav>
+
+    <!-- MENU PAGE -->
+    <main class="page page-menu active" id="pageMenu">
+      <!-- Hero Banner -->
+      <section class="menu-hero">
+        <div class="hero-content">
+          <h1 id="heroGreeting">Good evening, Foodie! 👋</h1>
+          <p>What would you like to eat today?</p>
+          <div class="hero-search">
+            <span class="hero-search-icon">🔍</span>
+            <input type="text" id="menuSearch" placeholder="Search for dishes, cuisines..." oninput="handleMenuSearch()">
+          </div>
+        </div>
+        <div class="hero-badges">
+          <div class="hero-badge">
+            <span>🕐</span> 30 min delivery
+          </div>
+          <div class="hero-badge">
+            <span>⭐</span> 4.5+ rated
+          </div>
+          <div class="hero-badge">
+            <span>🎉</span> 40+ items
+          </div>
+        </div>
+      </section>
+
+      <!-- Category Pills -->
+      <section class="category-bar">
+        <div class="category-pills" id="categoryPills">
+          <button class="cat-pill active" data-cat="All" onclick="filterMenu('All', this)">🍽️ All</button>
+          <button class="cat-pill" data-cat="Starters" onclick="filterMenu('Starters', this)">🧀 Starters</button>
+          <button class="cat-pill" data-cat="Burgers" onclick="filterMenu('Burgers', this)">🍔 Burgers</button>
+          <button class="cat-pill" data-cat="Pizza" onclick="filterMenu('Pizza', this)">🍕 Pizza</button>
+          <button class="cat-pill" data-cat="Biryani" onclick="filterMenu('Biryani', this)">🍚 Biryani</button>
+          <button class="cat-pill" data-cat="Main Course" onclick="filterMenu('Main Course', this)">🍛 Main Course</button>
+          <button class="cat-pill" data-cat="Chinese" onclick="filterMenu('Chinese', this)">🥢 Chinese</button>
+          <button class="cat-pill" data-cat="Rolls" onclick="filterMenu('Rolls', this)">🌯 Rolls</button>
+          <button class="cat-pill" data-cat="Thali" onclick="filterMenu('Thali', this)">🍽️ Thali</button>
+          <button class="cat-pill" data-cat="Desserts" onclick="filterMenu('Desserts', this)">🍫 Desserts</button>
+          <button class="cat-pill" data-cat="Beverages" onclick="filterMenu('Beverages', this)">🥤 Beverages</button>
+        </div>
+        <div class="veg-toggle">
+          <label class="toggle-switch">
+            <input type="checkbox" id="vegToggle" onchange="handleVegToggle()">
+            <span class="toggle-slider"></span>
+          </label>
+          <span class="veg-label">🥬 Veg Only</span>
+        </div>
+      </section>
+
+      <!-- Menu Grid -->
+      <section class="menu-grid-wrapper">
+        <div class="menu-grid" id="menuGrid">
+          <div class="menu-loading">
+            <div class="loader"></div>
+            <p>Loading delicious items...</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- CART PAGE -->
+    <main class="page page-cart" id="pageCart">
+      <div class="cart-container">
+        <div class="cart-items-section">
+          <div class="section-header">
+            <h2>🛒 Your Cart</h2>
+            <button class="clear-cart-btn" id="clearCartBtn" onclick="clearCart()">Clear All</button>
+          </div>
+          <div id="cartItems" class="cart-items">
+            <div class="empty-cart">
+              <span class="empty-cart-icon">🛒</span>
+              <h3>Your cart is empty</h3>
+              <p>Add some delicious items from our menu!</p>
+              <button class="btn-primary" onclick="switchPage('menu', document.querySelector('[data-page=menu]'))">Browse Menu</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="cart-summary" id="cartSummary">
+          <h3>Order Summary</h3>
+          <div class="summary-rows" id="summaryRows">
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <span id="cartSubtotal">₹0</span>
+            </div>
+            <div class="summary-row">
+              <span>Delivery Fee</span>
+              <span id="cartDelivery">₹40</span>
+            </div>
+            <div class="summary-row">
+              <span>GST (5%)</span>
+              <span id="cartTax">₹0</span>
+            </div>
+          </div>
+          <div class="summary-total">
+            <span>Total</span>
+            <span id="cartTotal">₹40</span>
+          </div>
+
+          <div class="checkout-section">
+            <div class="auth-field">
+              <label>Delivery Address</label>
+              <div class="auth-input-wrap">
+                <span class="auth-input-icon">📍</span>
+                <input type="text" id="checkoutAddress" placeholder="Enter delivery address">
+              </div>
+            </div>
+            <div class="auth-field">
+              <label>Payment Method</label>
+              <div class="payment-options">
+                <label class="payment-option active">
+                  <input type="radio" name="payment" value="UPI" checked onchange="selectPayment(this)">
+                  <span class="payment-icon">📱</span> UPI
+                </label>
+                <label class="payment-option">
+                  <input type="radio" name="payment" value="Cash" onchange="selectPayment(this)">
+                  <span class="payment-icon">💵</span> Cash
+                </label>
+                <label class="payment-option">
+                  <input type="radio" name="payment" value="Card" onchange="selectPayment(this)">
+                  <span class="payment-icon">💳</span> Card
+                </label>
+              </div>
+            </div>
+            <div class="auth-field">
+              <label>Special Instructions</label>
+              <textarea id="checkoutNotes" class="checkout-notes" placeholder="Any special requests?"></textarea>
+            </div>
+            <button class="checkout-btn" id="checkoutBtn" onclick="placeOrder()">
+              <span>🎉 Place Order</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ORDERS PAGE -->
+    <main class="page page-orders" id="pageOrders">
+      <div class="section-header">
+        <h2>📦 My Orders</h2>
+        <div class="order-filters" id="orderFilters">
+          <button class="filter-chip active" data-status="All" onclick="filterMyOrders('All', this)">All</button>
+          <button class="filter-chip" data-status="Pending" onclick="filterMyOrders('Pending', this)">Pending</button>
+          <button class="filter-chip" data-status="Preparing" onclick="filterMyOrders('Preparing', this)">Preparing</button>
+          <button class="filter-chip" data-status="Ready" onclick="filterMyOrders('Ready', this)">Ready</button>
+          <button class="filter-chip" data-status="Delivered" onclick="filterMyOrders('Delivered', this)">Delivered</button>
+        </div>
+      </div>
+      <div id="ordersList" class="orders-list">
+        <div class="orders-loading">
+          <div class="loader"></div>
+          <p>Loading your orders...</p>
+        </div>
+      </div>
+    </main>
+
+    <!-- DASHBOARD PAGE -->
+    <main class="page page-dashboard" id="pageDashboard">
+      <div class="section-header">
+        <h2>📊 Dashboard</h2>
+        <button class="btn-primary btn-sm" id="btnNewOrderDash" onclick="openNewOrderModal()">➕ New Order</button>
+      </div>
+
+      <!-- Stats -->
+      <section class="stats-grid" id="statsGrid">
+        <div class="stat-card stat-orange">
+          <div class="stat-label">Total Orders</div>
+          <div class="stat-value" id="statTotal">0</div>
+          <div class="stat-icon">📦</div>
+        </div>
+        <div class="stat-card stat-green">
+          <div class="stat-label">Revenue</div>
+          <div class="stat-value" id="statRevenue">₹0</div>
+          <div class="stat-icon">💰</div>
+        </div>
+        <div class="stat-card stat-blue">
+          <div class="stat-label">Pending</div>
+          <div class="stat-value" id="statPending">0</div>
+          <div class="stat-icon">⏳</div>
+        </div>
+        <div class="stat-card stat-purple">
+          <div class="stat-label">Delivered</div>
+          <div class="stat-value" id="statDelivered">0</div>
+          <div class="stat-icon">✅</div>
+        </div>
+      </section>
+
+      <!-- Search & Filter Toolbar -->
+      <div class="toolbar">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" placeholder="Search by customer name or phone..." oninput="handleSearch()">
+        </div>
+        <div class="filter-group" id="filterGroup">
+          <button class="filter-btn active" data-status="All" onclick="filterDashOrders('All', this)">All</button>
+          <button class="filter-btn" data-status="Pending" onclick="filterDashOrders('Pending', this)">Pending</button>
+          <button class="filter-btn" data-status="Preparing" onclick="filterDashOrders('Preparing', this)">Preparing</button>
+          <button class="filter-btn" data-status="Ready" onclick="filterDashOrders('Ready', this)">Ready</button>
+          <button class="filter-btn" data-status="Delivered" onclick="filterDashOrders('Delivered', this)">Delivered</button>
+          <button class="filter-btn" data-status="Cancelled" onclick="filterDashOrders('Cancelled', this)">Cancelled</button>
+        </div>
+      </div>
+
+      <!-- Orders Table -->
+      <section class="orders-section">
+        <div class="orders-table-wrapper">
+          <table class="orders-table">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th class="hide-mobile">Items</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th class="hide-mobile">Payment</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="ordersBody">
+              <tr><td colspan="7"><div class="empty-state"><div class="empty-icon">🍽️</div><h3>Loading orders...</h3><p><span class="loader"></span></p></div></td></tr>
+            </tbody>
+          </table>
+          <div class="pagination" id="pagination"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ═══════════ ORDER MODAL ═══════════ -->
+  <div class="modal-overlay" id="orderModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle">New Order</h2>
+        <button class="modal-close" onclick="closeModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="orderForm" onsubmit="handleOrderSubmit(event)">
+          <input type="hidden" id="orderId">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Customer Name *</label>
+              <input type="text" class="form-input" id="customerName" required placeholder="e.g. Rahul Sharma">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Phone *</label>
+              <input type="text" class="form-input" id="phone" required placeholder="e.g. 9876543210">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Payment Method</label>
+              <select class="form-select" id="paymentMethod">
+                <option value="Cash">Cash</option>
+                <option value="Card">Card</option>
+                <option value="UPI">UPI</option>
+                <option value="Online">Online</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Status</label>
+              <select class="form-select" id="orderStatus">
+                <option value="Pending">Pending</option>
+                <option value="Preparing">Preparing</option>
+                <option value="Ready">Ready</option>
+                <option value="Delivered">Delivered</option>
+                <option value="Cancelled">Cancelled</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Delivery Address</label>
+            <input type="text" class="form-input" id="deliveryAddress" placeholder="e.g. 123 MG Road, Mumbai">
+          </div>
+          <div class="items-builder">
+            <div class="items-header">
+              <h3>🍕 Order Items</h3>
+              <button type="button" class="btn-secondary btn-sm" onclick="addItemRow()">+ Add Item</button>
+            </div>
+            <div id="itemsContainer"></div>
+            <div class="total-display">
+              <span>Total Amount</span>
+              <span id="totalDisplay">₹0.00</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Notes</label>
+            <textarea class="form-textarea" id="notes" placeholder="Special instructions..."></textarea>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeModal()">Cancel</button>
+        <button class="btn-primary" id="btnSubmitOrder" onclick="handleOrderSubmit(event)">Create Order</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONFIRM DELETE MODAL -->
+  <div class="modal-overlay" id="confirmModal">
+    <div class="modal" style="max-width: 420px;">
+      <div class="modal-body">
+        <div class="confirm-dialog">
+          <div class="confirm-icon">⚠️</div>
+          <h3>Delete Order?</h3>
+          <p>This action cannot be undone. The order will be permanently removed.</p>
+          <div class="confirm-actions">
+            <button class="btn-secondary" onclick="closeConfirm()">Cancel</button>
+            <button class="btn-danger" id="btnConfirmDelete" onclick="confirmDelete()">Delete</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
